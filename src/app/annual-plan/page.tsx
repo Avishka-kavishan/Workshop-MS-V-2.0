@@ -112,6 +112,7 @@ interface MoeBranch {
   id: string;
   name: string;
   code: string;
+  parentId?: string | null;
 }
 
 const MONTH_NAMES_SHORT = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
@@ -506,6 +507,14 @@ export default function AnnualPlanPage() {
         if (found) {
           matched.push(found);
           assignedIds.add(child.id);
+        }
+      }
+
+      // Also include any dynamically registered branches in Super Admin whose parentId === div.id
+      for (const b of filteredMoeBranches) {
+        if (!assignedIds.has(b.id) && b.parentId === div.id) {
+          matched.push(b);
+          assignedIds.add(b.id);
         }
       }
 

@@ -53,6 +53,7 @@ export interface BranchOption {
   id: string;
   name: string;
   code?: string;
+  parentId?: string | null;
   departmentCode: string;
   departmentName: string;
   level?: number;
@@ -211,6 +212,7 @@ export function getScopedBranchOptions(
         id: o.id,
         name: o.name,
         code: o.code || 'DOE',
+        parentId: o.parentId || null,
         departmentCode: 'DOE',
         departmentName: 'Department of Examinations',
       }));
@@ -224,6 +226,7 @@ export function getScopedBranchOptions(
         id: o.id,
         name: o.name,
         code: o.code || 'MOE',
+        parentId: o.parentId || null,
         departmentCode: 'MOE',
         departmentName: 'Ministry of Education',
       }));
@@ -240,6 +243,7 @@ export function getScopedBranchOptions(
       id: o.id,
       name: o.name,
       code: o.code,
+      parentId: o.parentId || null,
       departmentCode: o.id.startsWith('org-doe') ? 'DOE' : 'MOE',
       departmentName: o.id.startsWith('org-doe') ? 'Department of Examinations' : 'Ministry of Education',
     }));

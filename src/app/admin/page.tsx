@@ -128,6 +128,7 @@ export default function SuperAdminConsolePage() {
   const [newOrgCode, setNewOrgCode] = useState('');
   const [newOrgTypeId, setNewOrgTypeId] = useState('ot-branch');
   const [newOrgParentId, setNewOrgParentId] = useState('');
+  const [orgRegMode, setOrgRegMode] = useState<'branch-under-division' | 'moe-division' | 'other-tier'>('branch-under-division');
   const [newOrgCategory, setNewOrgCategory] = useState<'Normal' | 'Planning' | 'Monitoring'>('Normal');
   const [newOrgUnitType, setNewOrgUnitType] = useState<'branch' | 'location'>('branch');
   const [newOrgAddress, setNewOrgAddress] = useState('');
@@ -1109,7 +1110,17 @@ export default function SuperAdminConsolePage() {
         <div style={{
           display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', marginBottom: '1.75rem',
         }}>
-          <div className="card" style={{ padding: '1rem 1.25rem', borderLeft: '4px solid var(--primary)' }}>
+          <div
+            className="card"
+            onClick={() => setActiveTab('branches')}
+            style={{
+              padding: '1rem 1.25rem',
+              borderLeft: '4px solid var(--primary)',
+              cursor: 'pointer',
+              outline: activeTab === 'branches' ? '2px solid var(--primary)' : 'none',
+            }}
+            title="Click to open Branches & Institutional Hierarchy"
+          >
             <div style={{ fontSize: '0.74rem', textTransform: 'uppercase', color: 'var(--text-tertiary)', fontWeight: 700 }}>
               Registered Institutions
             </div>
@@ -1117,7 +1128,7 @@ export default function SuperAdminConsolePage() {
               {organizations.length}
             </div>
             <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-              Across 6 Administrative Tiers
+              Across 6 Administrative Tiers • Click to manage
             </div>
           </div>
 
@@ -2578,26 +2589,125 @@ export default function SuperAdminConsolePage() {
               </div>
             </div>
 
+            {/* Quick Guide for MoE Division & Branch Registration */}
+            {adminLevel === 0 && (
+              <div style={{
+                background: 'linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%)',
+                border: '1px solid #bfdbfe',
+                borderRadius: '10px',
+                padding: '0.75rem 1rem',
+                marginBottom: '1rem',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.75rem',
+              }}>
+                <div style={{ fontSize: '0.78rem', color: '#1e3a8a', lineHeight: 1.45 }}>
+                  <strong>🏛️ MoE Organizational Registration Guide:</strong>{' '}
+                  Register <strong>Divisions (Additional Secretary Wings)</strong> directly under <code>Secretary of Education / Ministry of Education (MOE-HQ)</code>, and register <strong>Branches / Units</strong> under their respective <strong>Additional Secretary Division</strong> so they automatically appear in the AIP Hierarchy.
+                </div>
+                <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => {
+                      setOrgRegMode('moe-division');
+                      setNewOrgTypeId('ot-moe');
+                      setNewOrgParentId('org-moe');
+                      setNewOrgUnitType('branch');
+                      setShowAddOrg(true);
+                    }}
+                    style={{ fontSize: '0.74rem', fontWeight: 700 }}
+                  >
+                    🏛️ + Register Division (Add. Sec. Wing)
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={() => {
+                      setOrgRegMode('branch-under-division');
+                      setNewOrgTypeId('ot-moe');
+                      setNewOrgParentId('org-moe-div-it');
+                      setNewOrgUnitType('branch');
+                      setShowAddOrg(true);
+                    }}
+                    style={{ fontSize: '0.74rem', fontWeight: 700 }}
+                  >
+                    📑 + Register Branch under Division
+                  </button>
+                </div>
+              </div>
+            )}
+
             {/* ADD BRANCH FORM MODAL / COLLAPSIBLE CARD */}
             {showAddOrg && (
               <div className="card" style={{ padding: '1.5rem', marginBottom: '1.5rem', border: '2px solid var(--primary)' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                   <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--primary)', margin: 0 }}>
-                    ➕ Register New Institutional Branch / Unit
+                    ➕ Register New {orgRegMode === 'moe-division' ? 'MoE Division (Additional Secretary Wing)' : orgRegMode === 'branch-under-division' ? 'Branch / Unit under Additional Secretary Division' : 'Institutional Branch / Unit'}
                   </h3>
                   <button type="button" onClick={() => setShowAddOrg(false)} style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: '1.1rem' }}>
                     ✕
                   </button>
                 </div>
+
+                {adminLevel === 0 && (
+                  <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginBottom: '1rem', padding: '0.5rem', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                    {[
+                      { id: 'branch-under-division', label: '📑 Branch / Unit under Division', desc: 'Reports to an Additional Secretary Division' },
+                      { id: 'moe-division', label: '🏛️ MoE Division / Add. Sec. Wing', desc: 'Reports directly to Secretary of Education (MOE-HQ)' },
+                      { id: 'other-tier', label: '🏫 Other Tier (Apex / Province / Zone / School)', desc: 'National Apex, Provincial, Zonal, Divisional, or School' },
+                    ].map((m) => {
+                      const active = orgRegMode === m.id;
+                      return (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => {
+                            setOrgRegMode(m.id as any);
+                            if (m.id === 'moe-division') {
+                              setNewOrgTypeId('ot-moe');
+                              setNewOrgParentId('org-moe');
+                              setNewOrgUnitType('branch');
+                            } else if (m.id === 'branch-under-division') {
+                              setNewOrgTypeId('ot-moe');
+                              setNewOrgUnitType('branch');
+                              if (!newOrgParentId || newOrgParentId === 'org-moe') {
+                                setNewOrgParentId('org-moe-div-it');
+                              }
+                            }
+                          }}
+                          style={{
+                            flex: '1 1 200px',
+                            textAlign: 'left',
+                            padding: '0.45rem 0.7rem',
+                            borderRadius: '6px',
+                            border: active ? '2px solid var(--primary)' : '1px solid #cbd5e1',
+                            background: active ? '#fff1f2' : '#ffffff',
+                            color: active ? 'var(--primary)' : '#334155',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          <div style={{ fontSize: '0.76rem', fontWeight: 700 }}>{m.label}</div>
+                          <div style={{ fontSize: '0.68rem', color: '#64748b' }}>{m.desc}</div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
                 <form onSubmit={handleCreateOrg}>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem', marginBottom: '1rem' }}>
                     <div>
-                      <label className="form-label" style={{ fontSize: '0.8rem', fontWeight: 600 }}>Branch / Institution Name *</label>
+                      <label className="form-label" style={{ fontSize: '0.8rem', fontWeight: 600 }}>
+                        {orgRegMode === 'moe-division' ? 'Division / Additional Secretary Wing Name *' : 'Branch / Institution Name *'}
+                      </label>
                       <input
                         type="text"
                         required
                         className="form-input"
-                        placeholder="e.g. Distance Learning Promotion Branch"
+                        placeholder={orgRegMode === 'moe-division' ? 'e.g. Add. Sec. Special Projects Division' : 'e.g. Distance Learning Promotion Branch'}
                         value={newOrgName}
                         onChange={(e) => setNewOrgName(e.target.value)}
                       />
@@ -2608,7 +2718,7 @@ export default function SuperAdminConsolePage() {
                         type="text"
                         required
                         className="form-input"
-                        placeholder="e.g. MOE-DLP"
+                        placeholder={orgRegMode === 'moe-division' ? 'e.g. MOE-DIV-SP' : 'e.g. MOE-DLP'}
                         value={newOrgCode}
                         onChange={(e) => setNewOrgCode(e.target.value)}
                       />
@@ -2618,6 +2728,7 @@ export default function SuperAdminConsolePage() {
                       <select
                         className="form-input"
                         value={newOrgTypeId}
+                        disabled={adminLevel === 0 && (orgRegMode === 'moe-division' || orgRegMode === 'branch-under-division')}
                         onChange={(e) => setNewOrgTypeId(e.target.value)}
                       >
                         {availableOrgTypes.map((t) => (
@@ -2628,20 +2739,35 @@ export default function SuperAdminConsolePage() {
                       </select>
                     </div>
                     <div>
-                      <label className="form-label" style={{ fontSize: '0.8rem', fontWeight: 600 }}>Parent Reporting Institution</label>
+                      <label className="form-label" style={{ fontSize: '0.8rem', fontWeight: 600 }}>
+                        {orgRegMode === 'branch-under-division' ? 'Parent Additional Secretary Division *' : 'Parent Reporting Institution'}
+                      </label>
                       <select
                         className="form-input"
                         value={newOrgParentId}
+                        required={orgRegMode === 'branch-under-division'}
+                        disabled={adminLevel === 0 && orgRegMode === 'moe-division'}
                         onChange={(e) => setNewOrgParentId(e.target.value)}
                       >
-                        <option value="">{adminLevel === 0 ? 'No Parent (Root / MoE Apex)' : 'Select Parent Institution'}</option>
-                        {availableParents
-                          .slice(0, 150)
-                          .map((o) => (
+                        {orgRegMode !== 'branch-under-division' && (
+                          <option value="">{adminLevel === 0 ? 'No Parent (Root / MoE Apex)' : 'Select Parent Institution'}</option>
+                        )}
+                        {(() => {
+                          const moeDivisions = availableParents.filter(
+                            (o) => o.parentId === 'org-moe' || o.id.startsWith('org-moe-div-')
+                          );
+                          const list =
+                            adminLevel === 0 && orgRegMode === 'moe-division'
+                              ? availableParents.filter((o) => o.id === 'org-moe')
+                              : adminLevel === 0 && orgRegMode === 'branch-under-division'
+                                ? (moeDivisions.length > 0 ? moeDivisions : availableParents.filter((o) => o.typeId === 'ot-moe' && o.id !== 'org-moe'))
+                                : availableParents;
+                          return list.map((o) => (
                             <option key={o.id} value={o.id}>
                               {o.code ? `[${o.code}] ` : ''}{o.name}
                             </option>
-                          ))}
+                          ));
+                        })()}
                       </select>
                     </div>
                     <div>
