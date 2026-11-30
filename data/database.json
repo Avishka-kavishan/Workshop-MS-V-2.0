@@ -9267,7 +9267,7 @@
       "organizationId": "org-moe-planning",
       "roleId": "role-planning-officer",
       "isActive": true,
-      "lastLogin": "2026-11-30T05:56:09.231Z",
+      "lastLogin": "2026-11-30T08:31:28.567Z",
       "createdAt": "2026-09-28T06:03:41.165Z",
       "aliases": [
         "planning.officer",
@@ -11459,7 +11459,7 @@
       "progressEndDate": "2026.10.31",
       "status": "Submitted",
       "createdAt": "2026-11-27T05:34:10.119Z",
-      "updatedAt": "2026-11-27T05:59:02.213Z",
+      "updatedAt": "2026-11-30T08:32:21.498Z",
       "submittedAt": "2026-11-27T05:59:02.213Z",
       "submissionNotes": "",
       "submittedToPlanningOrgId": "org-moe-planning",
@@ -11477,7 +11477,7 @@
       "activityCode": "1",
       "activity": "test",
       "voteNumber": "-",
-      "estimatedCost": 80,
+      "estimatedCost": 60,
       "financialMonths": [
         0,
         10,
@@ -11507,17 +11507,17 @@
         "-"
       ],
       "financialQ1": 10,
-      "financialQ2": 10,
-      "financialQ3": 30,
-      "financialQ4": 90,
-      "targetQ1": "-",
+      "financialQ2": 0,
+      "financialQ3": 20,
+      "financialQ4": 60,
+      "targetQ1": "11.1%",
       "targetQ2": "-",
-      "targetQ3": "-",
-      "targetQ4": "100%",
+      "targetQ3": "22.2%",
+      "targetQ4": "66.7%",
       "responsibleOfficer": "Udara",
       "remarks": "",
       "isAddedByPlanning": false,
-      "isAdjustedByPlanning": false,
+      "isAdjustedByPlanning": true,
       "planningNotes": "",
       "physicalProgress": "",
       "physicalProgressPct": "",
@@ -11532,7 +11532,9 @@
       "createdBy": "user-admin",
       "creatorName": "MOE Data Management Branch",
       "createdAt": "2026-11-26T10:08:48.296Z",
-      "updatedAt": "2026-11-26T10:08:48.296Z"
+      "updatedAt": "2026-11-30T06:50:16.911Z",
+      "originalProposedCost": 80,
+      "planningOfficerName": "MOE Planning Division Officer (Special)"
     },
     {
       "id": "act-d201894b-14e6-42dc-b402-701333660a21",
@@ -11544,7 +11546,7 @@
       "activityCode": "1",
       "activity": "test",
       "voteNumber": "-",
-      "estimatedCost": 80,
+      "estimatedCost": 50,
       "financialMonths": [
         0,
         0,
@@ -11584,7 +11586,7 @@
       "responsibleOfficer": "",
       "remarks": "",
       "isAddedByPlanning": false,
-      "isAdjustedByPlanning": false,
+      "isAdjustedByPlanning": true,
       "planningNotes": "",
       "physicalProgress": "",
       "physicalProgressPct": "",
@@ -11599,7 +11601,9 @@
       "createdBy": "user-ict-officer",
       "creatorName": "MOE ICT Branch",
       "createdAt": "2026-11-27T05:58:52.736Z",
-      "updatedAt": "2026-11-27T05:58:52.736Z"
+      "updatedAt": "2026-11-30T08:33:51.499Z",
+      "originalProposedCost": 80,
+      "planningOfficerName": "MOE Planning Division Officer (Special)"
     }
   ],
   "aipAmendments": [],
@@ -11880,6 +11884,74 @@
   "budgetProposalActivities": [],
   "calendarSubscribers": [],
   "auditLogs": [
+    {
+      "id": "audit-1796027488583-91edcf1e",
+      "timestamp": "2026-11-30T08:31:28.583Z",
+      "userId": "user-planning-officer",
+      "username": "planning.officer",
+      "userFullName": "MOE Planning Division Officer (Special)",
+      "organizationId": "org-moe-planning",
+      "organizationName": "MOE Planning Division",
+      "category": "Security",
+      "action": "AUTH_LOGIN_SUCCESS",
+      "entityType": "AUTH",
+      "entityId": "user-planning-officer",
+      "summary": "User \"MOE Planning Division Officer (Special)\" (planning.officer) authenticated into IPMIS with unified account. Active role: \"Planning Division Officer\".",
+      "details": {
+        "role": "Planning Division Officer",
+        "organization": "MOE Planning Division",
+        "loginTime": "2026-11-30T08:31:28.582Z",
+        "assignedRoleCount": 2,
+        "rememberLastRole": false
+      },
+      "severity": "Info"
+    },
+    {
+      "id": "audit-1796021023335-78e76736",
+      "timestamp": "2026-11-30T06:43:43.335Z",
+      "userId": "user-planning-officer",
+      "username": "planning.officer",
+      "userFullName": "MOE Planning Division Officer (Special)",
+      "organizationId": "org-moe-planning",
+      "organizationName": "MOE Planning Division",
+      "category": "Security",
+      "action": "AUTH_ROLE_SWITCH",
+      "entityType": "AUTH",
+      "entityId": "ura-planning-officer",
+      "summary": "Officer \"MOE Planning Division Officer (Special)\" (planning.officer) switched active working role from \"Planning Branch (Operational)\" to \"Planning Division Officer\" (MOE Planning Division).",
+      "details": {
+        "previousRole": "Planning Branch (Operational)",
+        "newRole": "Planning Division Officer",
+        "organization": "MOE Planning Division",
+        "functionalCategory": "Planning",
+        "rememberedForNextLogin": false,
+        "switchTimestamp": "2026-11-30T06:43:43.334Z"
+      },
+      "severity": "Info"
+    },
+    {
+      "id": "audit-1796021005793-2d224201",
+      "timestamp": "2026-11-30T06:43:25.793Z",
+      "userId": "user-planning-officer",
+      "username": "planning.officer",
+      "userFullName": "MOE Planning Division Officer (Special)",
+      "organizationId": "org-moe-planning",
+      "organizationName": "MOE Planning Division",
+      "category": "Security",
+      "action": "AUTH_ROLE_SWITCH",
+      "entityType": "AUTH",
+      "entityId": "ura-planning-branch",
+      "summary": "Officer \"MOE Planning Division Officer (Special)\" (planning.officer) switched active working role from \"Planning Division Officer\" to \"Planning Branch (Operational)\" (MOE Planning Division).",
+      "details": {
+        "previousRole": "Planning Division Officer",
+        "newRole": "Planning Branch (Operational)",
+        "organization": "MOE Planning Division",
+        "functionalCategory": "Normal",
+        "rememberedForNextLogin": false,
+        "switchTimestamp": "2026-11-30T06:43:25.793Z"
+      },
+      "severity": "Info"
+    },
     {
       "id": "audit-1796018169239-5baf9fa9",
       "timestamp": "2026-11-30T05:56:09.239Z",

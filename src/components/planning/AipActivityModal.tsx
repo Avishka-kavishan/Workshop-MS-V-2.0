@@ -12,6 +12,7 @@ interface AipActivityModalProps {
   activityCount: number;
   editingActivity?: any | null;
   aipTemplate?: any | null;
+  hideTimeFrameAndQuarterly?: boolean;
 }
 
 const MONTH_HEADERS = [
@@ -29,6 +30,7 @@ export default function AipActivityModal({
   activityCount,
   editingActivity = null,
   aipTemplate = null,
+  hideTimeFrameAndQuarterly = false,
 }: AipActivityModalProps) {
   const [outputNo, setOutputNo] = useState('1');
   const [programme, setProgramme] = useState('');
@@ -619,6 +621,8 @@ export default function AipActivityModal({
               </div>
             )}
 
+            {!hideTimeFrameAndQuarterly && (
+              <>
             {/* 2. TIME FRAME (JANUARY - DECEMBER) */}
             <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#7A1228', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.25rem' }}>
               2. TIME FRAME — OVERALL PHYSICAL AND FINANCIAL TARGETS {year}
@@ -782,6 +786,8 @@ export default function AipActivityModal({
                 </div>
               </div>
             </div>
+              </>
+            )}
           </div>
 
           {/* Modal Footer */}
