@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { isPostgresConfigured, query } from './pg';
+import { DEFAULT_GESTF_FRAMEWORKS } from './gestfSeedData';
 import {
   loadFullSchemaFromPostgres,
   pgInsertWorkshop,
@@ -1108,6 +1109,7 @@ function readJsonFile(): DbSchema {
       budgetProposalActivities: [],
       votes: [...DEFAULT_GOVERNMENT_VOTES],
       aipTemplates: [...DEFAULT_AIP_TEMPLATES],
+      strategicFrameworks: [...DEFAULT_GESTF_FRAMEWORKS],
     };
     writeJsonFile(emptyDb);
     memoryDb = emptyDb;
@@ -1122,6 +1124,9 @@ function readJsonFile(): DbSchema {
     if (!parsed.aipAmendments) parsed.aipAmendments = [];
     if (!parsed.aipPlans) parsed.aipPlans = [];
     if (!parsed.aipActivities) parsed.aipActivities = [];
+    if (!parsed.strategicFrameworks || parsed.strategicFrameworks.length === 0) {
+      parsed.strategicFrameworks = [...DEFAULT_GESTF_FRAMEWORKS];
+    }
 
     // FRS Entity Defaults
     if (!parsed.strategicObjectives || parsed.strategicObjectives.length === 0) {

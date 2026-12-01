@@ -29,13 +29,9 @@ export default function StrategicFrameworkPage() {
   const [searchQuery, setSearchQuery] = useState('');
 
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [outcome, setOutcome] = useState('');
   const [thematicPriorityArea, setThematicPriorityArea] = useState('');
-  const [intermediateOutcome, setIntermediateOutcome] = useState('');
+  const [subNo, setSubNo] = useState('');
   const [mainFocusArea, setMainFocusArea] = useState('');
-  const [outputNo, setOutputNo] = useState('');
-  const [pi, setPi] = useState('');
-  const [notes, setNotes] = useState('');
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
@@ -77,20 +73,20 @@ export default function StrategicFrameworkPage() {
 
   const resetForm = () => {
     setEditingId(null);
-    setOutcome('');
     setThematicPriorityArea('');
-    setIntermediateOutcome('');
+    setSubNo('');
     setMainFocusArea('');
-    setOutputNo('');
-    setPi('');
-    setNotes('');
     setErrorMsg('');
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!outcome.trim()) {
-      setErrorMsg('Outcome is required.');
+    if (!thematicPriorityArea.trim()) {
+      setErrorMsg('Thematic Priority Area is required.');
+      return;
+    }
+    if (!mainFocusArea.trim()) {
+      setErrorMsg('Main Focus Area is required.');
       return;
     }
 
@@ -103,13 +99,11 @@ export default function StrategicFrameworkPage() {
         body: JSON.stringify({
           id: editingId || undefined,
           financialYear: selectedYear,
-          outcome: outcome.trim(),
+          outcome: thematicPriorityArea.trim(),
           thematicPriorityArea: thematicPriorityArea.trim(),
-          intermediateOutcome: intermediateOutcome.trim(),
+          intermediateOutcome: subNo.trim(),
           mainFocusArea: mainFocusArea.trim(),
-          outputNo: outputNo.trim(),
-          pi: pi.trim(),
-          notes: notes.trim(),
+          outputNo: subNo.trim(),
         }),
       });
       const json = await res.json();
@@ -132,13 +126,9 @@ export default function StrategicFrameworkPage() {
 
   const handleEdit = (item: StrategicFrameworkItem) => {
     setEditingId(item.id);
-    setOutcome(item.outcome || '');
-    setThematicPriorityArea(item.thematicPriorityArea || '');
-    setIntermediateOutcome(item.intermediateOutcome || '');
+    setThematicPriorityArea(item.thematicPriorityArea || item.outcome || '');
+    setSubNo(item.outputNo || item.intermediateOutcome || '');
     setMainFocusArea(item.mainFocusArea || '');
-    setOutputNo(item.outputNo || '');
-    setPi(item.pi || '');
-    setNotes(item.notes || '');
     setErrorMsg('');
   };
 
@@ -174,6 +164,21 @@ export default function StrategicFrameworkPage() {
         (f.pi || '').toLowerCase().includes(q)
     );
   }, [frameworks, searchQuery]);
+
+  const groupedByTpa = useMemo(() => {
+    const groups: Array<{ tpaLabel: string; items: StrategicFrameworkItem[] }> = [];
+    const map = new Map<string, StrategicFrameworkItem[]>();
+    for (const item of filteredFrameworks) {
+      const label = item.thematicPriorityArea || item.outcome || '-';
+      if (!map.has(label)) {
+        const arr: StrategicFrameworkItem[] = [];
+        map.set(label, arr);
+        groups.push({ tpaLabel: label, items: arr });
+      }
+      map.get(label)!.push(item);
+    }
+    return groups;
+  }, [filteredFrameworks]);
 
   return (
     <AppShell>
@@ -245,92 +250,52 @@ export default function StrategicFrameworkPage() {
               )}
 
               <form onSubmit={handleSubmit}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '0.85rem', marginBottom: '1rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'minmax(260px, 1.4fr) minmax(130px, 0.5fr) minmax(260px, 1.5fr)', gap: '0.85rem', marginBottom: '1rem' }}>
                   <div>
                     <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
-                      Outcome *
+                      Thematic Priority Area *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      list="tpa-options-list"
+                      className="form-input"
+                      placeholder="e.g. Thematic Priority Area (TPA) 1: Promoting equity in education..."
+                      value={thematicPriorityArea}
+                      onChange={(e) => setThematicPriorityArea(e.target.value)}
+                    />
+                    <datalist id="tpa-options-list">
+                      {Array.from(new Set(frameworks.map((f) => f.thematicPriorityArea || f.outcome).filter(Boolean))).map((tpa) => (
+                        <option key={tpa} value={tpa} />
+                      ))}
+                    </datalist>
+                  </div>
+                  <div>
+                    <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
+                      Sub No *
                     </label>
                     <input
                       type="text"
                       required
                       className="form-input"
-                      placeholder="e.g. Equitable & Quality General Education"
-                      value={outcome}
-                      onChange={(e) => setOutcome(e.target.value)}
+                      placeholder="e.g. TPA 1.10"
+                      value={subNo}
+                      onChange={(e) => setSubNo(e.target.value)}
                     />
                   </div>
                   <div>
                     <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
-                      Thematic Priority Area
+                      Main Focus Area *
                     </label>
                     <input
                       type="text"
+                      required
                       className="form-input"
-                      placeholder="e.g. Digital Transformation in Schools"
-                      value={thematicPriorityArea}
-                      onChange={(e) => setThematicPriorityArea(e.target.value)}
-                    />
-                  </div>
-                  <div>
-                    <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
-                      Intermediate Outcome
-                    </label>
-                    <input
-                      type="text"
-                      className="form-input"
-                      placeholder="e.g. Improved ICT Infrastructure & Skills"
-                      value={intermediateOutcome}
-                      onChange={(e) => setIntermediateOutcome(e.target.value)}
-                    />
-                  </div>
-                  <div>
-                    <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
-                      Main Focus Area
-                    </label>
-                    <input
-                      type="text"
-                      className="form-input"
-                      placeholder="e.g. Smart Classrooms & Teacher Training"
+                      placeholder="e.g. Improving digital classrooms in rural schools"
                       value={mainFocusArea}
                       onChange={(e) => setMainFocusArea(e.target.value)}
                     />
                   </div>
-                  <div>
-                    <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
-                      Output
-                    </label>
-                    <input
-                      type="text"
-                      className="form-input"
-                      placeholder="e.g. 1.1"
-                      value={outputNo}
-                      onChange={(e) => setOutputNo(e.target.value)}
-                    />
-                  </div>
-                  <div>
-                    <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
-                      PI (Performance Indicator)
-                    </label>
-                    <input
-                      type="text"
-                      className="form-input"
-                      placeholder="e.g. % of schools equipped"
-                      value={pi}
-                      onChange={(e) => setPi(e.target.value)}
-                    />
-                  </div>
-                </div>
-                <div style={{ marginBottom: '1rem' }}>
-                  <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
-                    Notes / Remarks
-                  </label>
-                  <input
-                    type="text"
-                    className="form-input"
-                    placeholder="Optional strategic alignment notes..."
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                  />
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.6rem' }}>
                   <button
@@ -361,79 +326,117 @@ export default function StrategicFrameworkPage() {
                 />
               </div>
 
+              <div style={{ textAlign: 'center', fontWeight: 800, fontSize: '0.96rem', color: '#0f172a', marginBottom: '0.75rem' }}>
+                General Education Sector Transformation Framework (GESTF) - (2026 - 2033)
+              </div>
+
               <div style={{ overflowX: 'auto' }}>
-                <table className="data-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #94a3b8' }}>
                   <thead>
-                    <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0' }}>
-                      <th style={{ textAlign: 'left', padding: '0.6rem 0.75rem', fontSize: '0.75rem' }}>Output</th>
-                      <th style={{ textAlign: 'left', padding: '0.6rem 0.75rem', fontSize: '0.75rem' }}>Outcome</th>
-                      <th style={{ textAlign: 'left', padding: '0.6rem 0.75rem', fontSize: '0.75rem' }}>Thematic Priority Area</th>
-                      <th style={{ textAlign: 'left', padding: '0.6rem 0.75rem', fontSize: '0.75rem' }}>Intermediate Outcome</th>
-                      <th style={{ textAlign: 'left', padding: '0.6rem 0.75rem', fontSize: '0.75rem' }}>Main Focus Area</th>
-                      <th style={{ textAlign: 'left', padding: '0.6rem 0.75rem', fontSize: '0.75rem' }}>PI</th>
-                      <th style={{ textAlign: 'center', padding: '0.6rem 0.75rem', fontSize: '0.75rem' }}>Actions</th>
+                    <tr style={{ background: '#f1f5f9' }}>
+                      <th style={{ textAlign: 'left', padding: '0.6rem 0.75rem', fontSize: '0.78rem', fontWeight: 700, border: '1px solid #94a3b8', width: '30%' }}>
+                        Thematic Priority Area
+                      </th>
+                      <th style={{ textAlign: 'left', padding: '0.6rem 0.75rem', fontSize: '0.78rem', fontWeight: 700, border: '1px solid #94a3b8', whiteSpace: 'nowrap', width: '95px' }}>
+                        Sub No
+                      </th>
+                      <th style={{ textAlign: 'left', padding: '0.6rem 0.75rem', fontSize: '0.78rem', fontWeight: 700, border: '1px solid #94a3b8' }}>
+                        Main Focus Area
+                      </th>
+                      <th style={{ textAlign: 'center', padding: '0.6rem 0.75rem', fontSize: '0.78rem', fontWeight: 700, border: '1px solid #94a3b8', width: '145px' }}>
+                        Actions
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
                     {loading ? (
                       <tr>
-                        <td colSpan={7} style={{ textAlign: 'center', padding: '1.75rem', color: '#64748b' }}>
+                        <td colSpan={4} style={{ textAlign: 'center', padding: '1.75rem', color: '#64748b', border: '1px solid #94a3b8' }}>
                           Loading strategic frameworks...
                         </td>
                       </tr>
-                    ) : filteredFrameworks.length === 0 ? (
+                    ) : groupedByTpa.length === 0 ? (
                       <tr>
-                        <td colSpan={7} style={{ textAlign: 'center', padding: '1.75rem', color: '#64748b' }}>
+                        <td colSpan={4} style={{ textAlign: 'center', padding: '1.75rem', color: '#64748b', border: '1px solid #94a3b8' }}>
                           No strategic frameworks registered for {selectedYear} yet. Use the form above to add one.
                         </td>
                       </tr>
                     ) : (
-                      filteredFrameworks.map((item) => (
-                        <tr key={item.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                          <td style={{ padding: '0.6rem 0.75rem', fontSize: '0.78rem', fontWeight: 700 }}>{item.outputNo || '-'}</td>
-                          <td style={{ padding: '0.6rem 0.75rem', fontSize: '0.78rem', fontWeight: 700, color: '#0f172a' }}>{item.outcome}</td>
-                          <td style={{ padding: '0.6rem 0.75rem', fontSize: '0.76rem', color: '#334155' }}>{item.thematicPriorityArea || '-'}</td>
-                          <td style={{ padding: '0.6rem 0.75rem', fontSize: '0.76rem', color: '#334155' }}>{item.intermediateOutcome || '-'}</td>
-                          <td style={{ padding: '0.6rem 0.75rem', fontSize: '0.76rem', color: '#334155' }}>{item.mainFocusArea || '-'}</td>
-                          <td style={{ padding: '0.6rem 0.75rem', fontSize: '0.76rem', color: '#475569' }}>{item.pi || '-'}</td>
-                          <td style={{ padding: '0.6rem 0.75rem', textAlign: 'center', whiteSpace: 'nowrap' }}>
-                            <div style={{ display: 'inline-flex', gap: '0.4rem' }}>
-                              <button
-                                type="button"
-                                onClick={() => handleEdit(item)}
+                      groupedByTpa.map((group) => {
+                        const colonIdx = group.tpaLabel.indexOf(':');
+                        const tpaHeading = colonIdx > -1 ? group.tpaLabel.slice(0, colonIdx + 1) : group.tpaLabel;
+                        const tpaDesc = colonIdx > -1 ? group.tpaLabel.slice(colonIdx + 1).trim() : '';
+
+                        return group.items.map((item, idx) => (
+                          <tr key={item.id}>
+                            {idx === 0 && (
+                              <td
+                                rowSpan={group.items.length}
                                 style={{
-                                  background: '#eff6ff',
-                                  color: '#1d4ed8',
-                                  border: '1px solid #bfdbfe',
-                                  padding: '3px 9px',
-                                  borderRadius: '6px',
-                                  fontSize: '0.74rem',
-                                  fontWeight: 700,
-                                  cursor: 'pointer',
+                                  padding: '0.65rem 0.75rem',
+                                  fontSize: '0.8rem',
+                                  color: '#0f172a',
+                                  border: '1px solid #94a3b8',
+                                  verticalAlign: 'top',
+                                  background: '#ffffff',
+                                  lineHeight: 1.45,
                                 }}
                               >
-                                ✏️ Edit
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => handleDelete(item)}
-                                style={{
-                                  background: '#fef2f2',
-                                  color: '#dc2626',
-                                  border: '1px solid #fecaca',
-                                  padding: '3px 9px',
-                                  borderRadius: '6px',
-                                  fontSize: '0.74rem',
-                                  fontWeight: 700,
-                                  cursor: 'pointer',
-                                }}
-                              >
-                                🗑️ Remove
-                              </button>
-                            </div>
-                          </td>
-                        </tr>
-                      ))
+                                <div style={{ fontWeight: 800, marginBottom: tpaDesc ? '0.25rem' : 0 }}>
+                                  {tpaHeading}
+                                </div>
+                                {tpaDesc && (
+                                  <div style={{ fontWeight: 500, color: '#1e293b' }}>
+                                    {tpaDesc}
+                                  </div>
+                                )}
+                              </td>
+                            )}
+                            <td style={{ padding: '0.55rem 0.75rem', fontSize: '0.78rem', fontWeight: 700, color: '#0f172a', border: '1px solid #94a3b8', whiteSpace: 'nowrap', verticalAlign: 'middle' }}>
+                              {item.outputNo || item.intermediateOutcome || '-'}
+                            </td>
+                            <td style={{ padding: '0.55rem 0.75rem', fontSize: '0.78rem', color: '#1e293b', border: '1px solid #94a3b8', verticalAlign: 'middle', lineHeight: 1.4 }}>
+                              {item.mainFocusArea || '-'}
+                            </td>
+                            <td style={{ padding: '0.55rem 0.75rem', textAlign: 'center', whiteSpace: 'nowrap', border: '1px solid #94a3b8', verticalAlign: 'middle' }}>
+                              <div style={{ display: 'inline-flex', gap: '0.4rem' }}>
+                                <button
+                                  type="button"
+                                  onClick={() => handleEdit(item)}
+                                  style={{
+                                    background: '#eff6ff',
+                                    color: '#1d4ed8',
+                                    border: '1px solid #bfdbfe',
+                                    padding: '3px 9px',
+                                    borderRadius: '6px',
+                                    fontSize: '0.74rem',
+                                    fontWeight: 700,
+                                    cursor: 'pointer',
+                                  }}
+                                >
+                                  ✏️ Edit
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDelete(item)}
+                                  style={{
+                                    background: '#fef2f2',
+                                    color: '#dc2626',
+                                    border: '1px solid #fecaca',
+                                    padding: '3px 9px',
+                                    borderRadius: '6px',
+                                    fontSize: '0.74rem',
+                                    fontWeight: 700,
+                                    cursor: 'pointer',
+                                  }}
+                                >
+                                  🗑️ Remove
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        ));
+                      })
                     )}
                   </tbody>
                 </table>

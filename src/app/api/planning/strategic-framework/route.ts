@@ -28,7 +28,7 @@ export async function GET(req: NextRequest) {
     const data = await getDb();
     let frameworks = data.strategicFrameworks || [];
     if (year && year !== 'all') {
-      frameworks = frameworks.filter((f) => f.financialYear === year);
+      frameworks = frameworks.filter((f) => f.financialYear === year || f.financialYear === '2026–2033');
     }
     return NextResponse.json({ success: true, frameworks });
   } catch (err) {
