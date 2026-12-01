@@ -536,15 +536,22 @@ export default function AipActivityModal({
                   <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700, color: '#1E293B' }}>
                     <span style={{ color: '#DC2626' }}>*</span> {getCoreLabel('indicateRcp', 'Indicate R/C/P')}
                   </label>
-                  <input
-                    type="text"
+                  <select
                     className="form-input"
                     value={indicateRcp}
                     onChange={(e) => setIndicateRcp(e.target.value)}
-                    placeholder="e.g. R1, C1, P1"
-                  />
+                  >
+                    <option value="">-- Select R / C / P / Other --</option>
+                    {indicateRcp && !['R', 'C', 'P', 'Other'].includes(indicateRcp) && (
+                      <option value={indicateRcp}>{indicateRcp}</option>
+                    )}
+                    <option value="R">R – Reforms</option>
+                    <option value="C">C – Construction</option>
+                    <option value="P">P – Procurement</option>
+                    <option value="Other">Other</option>
+                  </select>
                   <div style={{ fontSize: '0.68rem', color: '#64748B', marginTop: '2px' }}>
-                    R – Reforms, C – Construction, P – Procurement
+                    R – Reforms, C – Construction, P – Procurement, Other
                   </div>
                 </div>
               )}

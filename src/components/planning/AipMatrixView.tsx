@@ -95,6 +95,48 @@ export default function AipMatrixView({
   const [overallContact, setOverallContact] = useState(plan?.overallContactNo || '');
   const [savingHeader, setSavingHeader] = useState(false);
   const [headerSavedSuccess, setHeaderSavedSuccess] = useState(false);
+  const [strategicFrameworks, setStrategicFrameworks] = useState<Array<{
+    id: string;
+    outcome: string;
+    thematicPriorityArea: string;
+    outputNo?: string;
+    intermediateOutcome?: string;
+    mainFocusArea: string;
+  }>>([]);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/planning/strategic-framework?year=${encodeURIComponent(year)}`)
+      .then((r) => r.json())
+      .then((json) => {
+        if (active && json.success) {
+          setStrategicFrameworks(json.frameworks || []);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [year]);
+
+  const tpaOptions = useMemo(() => {
+    return Array.from(
+      new Set(
+        strategicFrameworks
+          .map((f) => f.thematicPriorityArea || f.outcome)
+          .filter(Boolean)
+      )
+    );
+  }, [strategicFrameworks]);
+
+  const focusAreaOptions = useMemo(() => {
+    const list = thematicPriorityArea
+      ? strategicFrameworks.filter(
+          (f) => (f.thematicPriorityArea || f.outcome) === thematicPriorityArea
+        )
+      : strategicFrameworks;
+    return list.filter((f) => Boolean(f.mainFocusArea));
+  }, [strategicFrameworks, thematicPriorityArea]);
 
   useEffect(() => {
     setOutcome(plan?.outcome || '');
@@ -935,13 +977,28 @@ export default function AipMatrixView({
             <label className="bp-field-label">
               <span style={{ color: '#DC2626' }}>*</span> Thematic Priority Area
             </label>
-            <input
-              type="text"
+            <select
               className="bp-field-input"
               value={thematicPriorityArea}
-              onChange={(e) => setThematicPriorityArea(e.target.value)}
-              placeholder="Enter Thematic Priority Area..."
-            />
+              onChange={(e) => {
+                const nextTpa = e.target.value;
+                setThematicPriorityArea(nextTpa);
+                const validFocus = strategicFrameworks.some(
+                  (f) => (f.thematicPriorityArea || f.outcome) === nextTpa && f.mainFocusArea === mainFocusArea
+                );
+                if (!validFocus) setMainFocusArea('');
+              }}
+            >
+              <option value="">-- Select Thematic Priority Area --</option>
+              {thematicPriorityArea && !tpaOptions.includes(thematicPriorityArea) && (
+                <option value={thematicPriorityArea}>{thematicPriorityArea}</option>
+              )}
+              {tpaOptions.map((tpa) => (
+                <option key={tpa} value={tpa}>
+                  {tpa}
+                </option>
+              ))}
+            </select>
           </div>
           <div>
             <label className="bp-field-label">Intermediate Outcome</label>
@@ -957,13 +1014,26 @@ export default function AipMatrixView({
             <label className="bp-field-label">
               <span style={{ color: '#DC2626' }}>*</span> Main Focus Area
             </label>
-            <input
-              type="text"
+            <select
               className="bp-field-input"
               value={mainFocusArea}
               onChange={(e) => setMainFocusArea(e.target.value)}
-              placeholder="Enter Main Focus Area..."
-            />
+            >
+              <option value="">
+                {thematicPriorityArea ? '-- Select Main Focus Area --' : '-- Select Thematic Priority Area first --'}
+              </option>
+              {mainFocusArea && !focusAreaOptions.some((f) => f.mainFocusArea === mainFocusArea) && (
+                <option value={mainFocusArea}>{mainFocusArea}</option>
+              )}
+              {focusAreaOptions.map((f) => {
+                const sub = f.outputNo || f.intermediateOutcome;
+                return (
+                  <option key={f.id} value={f.mainFocusArea}>
+                    {sub ? `${sub} — ${f.mainFocusArea}` : f.mainFocusArea}
+                  </option>
+                );
+              })}
+            </select>
           </div>
         </div>
 

@@ -125,6 +125,14 @@ export default function AnnualPlanPage() {
   const [selectedYear, setSelectedYear] = useState('2027');
   const [selectedBranchId, setSelectedBranchId] = useState('');
   const [moeBranches, setMoeBranches] = useState<MoeBranch[]>([]);
+  const [strategicFrameworks, setStrategicFrameworks] = useState<Array<{
+    id: string;
+    outcome: string;
+    thematicPriorityArea: string;
+    outputNo?: string;
+    intermediateOutcome?: string;
+    mainFocusArea: string;
+  }>>([]);
   const [aipDeadline, setAipDeadline] = useState<any>(null);
   const [isConsolidated, setIsConsolidated] = useState(false);
 
@@ -452,6 +460,40 @@ export default function AnnualPlanPage() {
     const q = branchSearch.toLowerCase();
     return moeBranches.filter((b) => b.name.toLowerCase().includes(q) || (b.code && b.code.toLowerCase().includes(q)));
   }, [moeBranches, branchSearch]);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/planning/strategic-framework?year=${encodeURIComponent(selectedYear)}`)
+      .then((r) => r.json())
+      .then((json) => {
+        if (active && json.success) {
+          setStrategicFrameworks(json.frameworks || []);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [selectedYear]);
+
+  const tpaOptions = useMemo(() => {
+    return Array.from(
+      new Set(
+        strategicFrameworks
+          .map((f) => f.thematicPriorityArea || f.outcome)
+          .filter(Boolean)
+      )
+    );
+  }, [strategicFrameworks]);
+
+  const focusAreaOptions = useMemo(() => {
+    const list = formThematicPriorityArea
+      ? strategicFrameworks.filter(
+          (f) => (f.thematicPriorityArea || f.outcome) === formThematicPriorityArea
+        )
+      : strategicFrameworks;
+    return list.filter((f) => Boolean(f.mainFocusArea));
+  }, [strategicFrameworks, formThematicPriorityArea]);
 
   const groupedMoeHierarchy = useMemo(() => {
     const WING_HEAD_LABELS: Record<string, { headTitle: string; shortTitle: string }> = {
@@ -3916,7 +3958,26 @@ export default function AnnualPlanPage() {
                     </div>
                     <div style={{ background: '#f8fafc', padding: '0.5rem 0.7rem', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
                       <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: '#334155', marginBottom: '0.2rem' }}><span style={{ color: '#dc2626' }}>*</span> Thematic Priority Area</label>
-                      <input type="text" value={formThematicPriorityArea} onChange={(e) => setFormThematicPriorityArea(e.target.value)} placeholder="Enter Thematic Priority Area..." style={{ width: '100%', padding: '0.35rem 0.5rem', fontSize: '0.82rem', border: '1px solid #cbd5e1', borderRadius: '4px' }} />
+                      <select
+                        value={formThematicPriorityArea}
+                        onChange={(e) => {
+                          const nextTpa = e.target.value;
+                          setFormThematicPriorityArea(nextTpa);
+                          const validFocus = strategicFrameworks.some(
+                            (f) => (f.thematicPriorityArea || f.outcome) === nextTpa && f.mainFocusArea === formMainFocusArea
+                          );
+                          if (!validFocus) setFormMainFocusArea('');
+                        }}
+                        style={{ width: '100%', padding: '0.35rem 0.5rem', fontSize: '0.82rem', border: '1px solid #cbd5e1', borderRadius: '4px', background: '#ffffff' }}
+                      >
+                        <option value="">-- Select Thematic Priority Area --</option>
+                        {formThematicPriorityArea && !tpaOptions.includes(formThematicPriorityArea) && (
+                          <option value={formThematicPriorityArea}>{formThematicPriorityArea}</option>
+                        )}
+                        {tpaOptions.map((tpa) => (
+                          <option key={tpa} value={tpa}>{tpa}</option>
+                        ))}
+                      </select>
                     </div>
                     <div style={{ background: '#f8fafc', padding: '0.5rem 0.7rem', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
                       <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: '#334155', marginBottom: '0.2rem' }}>Intermediate Outcome</label>
@@ -3924,7 +3985,24 @@ export default function AnnualPlanPage() {
                     </div>
                     <div style={{ background: '#f8fafc', padding: '0.5rem 0.7rem', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
                       <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: '#334155', marginBottom: '0.2rem' }}><span style={{ color: '#dc2626' }}>*</span> Main Focus Area</label>
-                      <input type="text" value={formMainFocusArea} onChange={(e) => setFormMainFocusArea(e.target.value)} placeholder="Enter Main Focus Area..." style={{ width: '100%', padding: '0.35rem 0.5rem', fontSize: '0.82rem', border: '1px solid #cbd5e1', borderRadius: '4px' }} />
+                      <select
+                        value={formMainFocusArea}
+                        onChange={(e) => setFormMainFocusArea(e.target.value)}
+                        style={{ width: '100%', padding: '0.35rem 0.5rem', fontSize: '0.82rem', border: '1px solid #cbd5e1', borderRadius: '4px', background: '#ffffff' }}
+                      >
+                        <option value="">{formThematicPriorityArea ? '-- Select Main Focus Area --' : '-- Select Thematic Priority Area first --'}</option>
+                        {formMainFocusArea && !focusAreaOptions.some((f) => f.mainFocusArea === formMainFocusArea) && (
+                          <option value={formMainFocusArea}>{formMainFocusArea}</option>
+                        )}
+                        {focusAreaOptions.map((f) => {
+                          const sub = f.outputNo || f.intermediateOutcome;
+                          return (
+                            <option key={f.id} value={f.mainFocusArea}>
+                              {sub ? `${sub} — ${f.mainFocusArea}` : f.mainFocusArea}
+                            </option>
+                          );
+                        })}
+                      </select>
                     </div>
                   </div>
                   <div style={{
@@ -6168,14 +6246,24 @@ export default function AnnualPlanPage() {
                     <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#374151', marginBottom: '0.2rem' }}>
                       <span style={{ color: '#dc2626' }}>*</span> Indicate R/C/P
                     </label>
-                    <input
-                      type="text"
+                    <select
                       disabled={isBaselineLocked}
                       value={formCustomFields.indicateRcp || ''}
                       onChange={(e) => setFormCustomFields({ ...formCustomFields, indicateRcp: e.target.value })}
-                      placeholder="e.g. R1, C1, P1"
-                      style={{ width: '100%', padding: '0.45rem', border: '1px solid #d1d5db', borderRadius: '6px', fontSize: '0.85rem' }}
-                    />
+                      style={{ width: '100%', padding: '0.45rem', border: '1px solid #d1d5db', borderRadius: '6px', fontSize: '0.85rem', background: isBaselineLocked ? '#f1f5f9' : '#fff' }}
+                    >
+                      <option value="">-- Select R / C / P / Other --</option>
+                      {formCustomFields.indicateRcp && !['R', 'C', 'P', 'Other'].includes(formCustomFields.indicateRcp) && (
+                        <option value={formCustomFields.indicateRcp}>{formCustomFields.indicateRcp}</option>
+                      )}
+                      <option value="R">R – Reforms</option>
+                      <option value="C">C – Construction</option>
+                      <option value="P">P – Procurement</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <div style={{ fontSize: '0.68rem', color: '#64748b', marginTop: '2px' }}>
+                      R – Reforms, C – Construction, P – Procurement, Other
+                    </div>
                   </div>
                 </div>
 
