@@ -79,6 +79,7 @@ export interface DbSchema {
 
   // FRS Extended Entities
   strategicObjectives: StrategicObjective[];
+  strategicFrameworks?: StrategicFrameworkItem[];
   programmes: Programme[];
   projects: Project[];
   expenditureObjectCodes: ExpenditureObjectCode[];
@@ -244,6 +245,21 @@ export interface StrategicObjective {
   title: string;
   description?: string;
   financialYear: string;
+}
+
+export interface StrategicFrameworkItem {
+  id: string;
+  financialYear: string;
+  outcome: string;
+  thematicPriorityArea: string;
+  intermediateOutcome: string;
+  mainFocusArea: string;
+  outputNo?: string;
+  pi?: string;
+  notes?: string;
+  createdBy?: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface Programme {

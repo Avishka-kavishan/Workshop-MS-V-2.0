@@ -9147,7 +9147,7 @@
       "organizationId": "org-moe-data",
       "roleId": "role-moe-officer",
       "isActive": true,
-      "lastLogin": "2026-11-30T05:10:41.704Z",
+      "lastLogin": "2026-12-01T05:49:29.210Z",
       "createdAt": "2026-09-28T06:03:41.165Z",
       "aliases": [
         "admin",
@@ -9267,7 +9267,7 @@
       "organizationId": "org-moe-planning",
       "roleId": "role-planning-officer",
       "isActive": true,
-      "lastLogin": "2026-12-01T03:31:17.364Z",
+      "lastLogin": "2026-12-01T08:26:29.584Z",
       "createdAt": "2026-09-28T06:03:41.165Z",
       "aliases": [
         "planning.officer",
@@ -9303,7 +9303,7 @@
           "assignedAt": "2026-01-01T00:00:00.000Z"
         }
       ],
-      "lastSelectedRoleId": "ura-planning-branch",
+      "lastSelectedRoleId": "ura-planning-officer",
       "rememberLastRole": false
     },
     {
@@ -11884,6 +11884,94 @@
   "budgetProposalActivities": [],
   "calendarSubscribers": [],
   "auditLogs": [
+    {
+      "id": "audit-1796113589590-53c20a5d",
+      "timestamp": "2026-12-01T08:26:29.590Z",
+      "userId": "user-planning-officer",
+      "username": "planning.officer",
+      "userFullName": "MOE Planning Division Officer (Special)",
+      "organizationId": "org-moe-planning",
+      "organizationName": "MOE Planning Division",
+      "category": "Security",
+      "action": "AUTH_LOGIN_SUCCESS",
+      "entityType": "AUTH",
+      "entityId": "user-planning-officer",
+      "summary": "User \"MOE Planning Division Officer (Special)\" (planning.officer) authenticated into IPMIS with unified account. Active role: \"Planning Division Officer\".",
+      "details": {
+        "role": "Planning Division Officer",
+        "organization": "MOE Planning Division",
+        "loginTime": "2026-12-01T08:26:29.589Z",
+        "assignedRoleCount": 2,
+        "rememberLastRole": false
+      },
+      "severity": "Info"
+    },
+    {
+      "id": "audit-1796104169221-f4fa4134",
+      "timestamp": "2026-12-01T05:49:29.221Z",
+      "userId": "user-admin",
+      "username": "admin",
+      "userFullName": "MOE Data Management Branch",
+      "organizationId": "org-moe-data",
+      "organizationName": "MOE Data Management Branch",
+      "category": "Security",
+      "action": "AUTH_LOGIN_SUCCESS",
+      "entityType": "AUTH",
+      "entityId": "user-admin",
+      "summary": "User \"MOE Data Management Branch\" (admin) authenticated into IPMIS with unified account. Active role: \"MOE Data Management Branch (Operational)\".",
+      "details": {
+        "role": "MOE Data Management Branch (Operational)",
+        "organization": "MOE Data Management Branch",
+        "loginTime": "2026-12-01T05:49:29.220Z",
+        "assignedRoleCount": 2,
+        "rememberLastRole": false
+      },
+      "severity": "Info"
+    },
+    {
+      "id": "audit-1796098926497-5b793235",
+      "timestamp": "2026-12-01T04:22:06.496Z",
+      "userId": "user-planning-officer",
+      "username": "planning.officer",
+      "userFullName": "MOE Planning Division Officer (Special)",
+      "organizationId": "org-moe-planning",
+      "organizationName": "MOE Planning Division",
+      "category": "Security",
+      "action": "AUTH_LOGIN_SUCCESS",
+      "entityType": "AUTH",
+      "entityId": "user-planning-officer",
+      "summary": "User \"MOE Planning Division Officer (Special)\" (planning.officer) authenticated into IPMIS with unified account. Active role: \"Planning Division Officer\".",
+      "details": {
+        "role": "Planning Division Officer",
+        "organization": "MOE Planning Division",
+        "loginTime": "2026-12-01T04:22:06.496Z",
+        "assignedRoleCount": 2,
+        "rememberLastRole": false
+      },
+      "severity": "Info"
+    },
+    {
+      "id": "audit-1796098582510-fabd6d0f",
+      "timestamp": "2026-12-01T04:16:22.510Z",
+      "userId": "user-admin",
+      "username": "admin",
+      "userFullName": "MOE Data Management Branch",
+      "organizationId": "org-moe-data",
+      "organizationName": "MOE Data Management Branch",
+      "category": "Security",
+      "action": "AUTH_LOGIN_SUCCESS",
+      "entityType": "AUTH",
+      "entityId": "user-admin",
+      "summary": "User \"MOE Data Management Branch\" (admin) authenticated into IPMIS with unified account. Active role: \"MOE Data Management Branch (Operational)\".",
+      "details": {
+        "role": "MOE Data Management Branch (Operational)",
+        "organization": "MOE Data Management Branch",
+        "loginTime": "2026-12-01T04:16:22.510Z",
+        "assignedRoleCount": 2,
+        "rememberLastRole": false
+      },
+      "severity": "Info"
+    },
     {
       "id": "audit-1796095877372-a2d822eb",
       "timestamp": "2026-12-01T03:31:17.372Z",

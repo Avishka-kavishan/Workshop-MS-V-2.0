@@ -298,7 +298,10 @@ export default function AppShell({ children }: AppShellProps) {
         { href: '/budget-forecasting', label: 'Budget Projection', icon: BudgetPlanningIcon },
         { href: '/annual-plan', label: 'Annual Plan (AIP)', icon: AnnualPlanIcon },
         ...(isPlanningDivisionOfficer
-          ? [{ href: '/budget-estimate', label: 'Budget Estimate', icon: BudgetPlanningIcon }]
+          ? [
+              { href: '/budget-estimate', label: 'Budget Estimate', icon: BudgetPlanningIcon },
+              { href: '/strategic-framework', label: 'Add Strategic Framework', icon: AnnualPlanIcon },
+            ]
           : []),
         { href: '/monitoring', label: 'Monitoring & Verification', icon: MonitoringIcon },
         ...(isAdminUser || isGovernanceOfficer
@@ -342,6 +345,7 @@ export default function AppShell({ children }: AppShellProps) {
     if (href === '/annual-plan') return pathname.startsWith('/annual-plan');
     if (href === '/budget-forecasting') return pathname.startsWith('/budget-forecasting');
     if (href === '/budget-estimate') return pathname.startsWith('/budget-estimate');
+    if (href === '/strategic-framework') return pathname.startsWith('/strategic-framework');
     if (href === '/monitoring') return pathname.startsWith('/monitoring');
     if (href === '/reports') return pathname.startsWith('/reports');
     if (href === '/organizations') return pathname.startsWith('/organizations');
@@ -356,6 +360,7 @@ export default function AppShell({ children }: AppShellProps) {
     if (pathname === '/vote-management') return { title: 'Vote Management', href: '/vote-management', parent: { title: 'Planning Division', href: '/annual-plan' } };
     if (pathname === '/budget-forecasting') return { title: 'Budget Forecasting & Formulation', href: '/budget-forecasting', parent: null };
     if (pathname === '/budget-estimate') return { title: 'Budget Estimate', href: '/budget-estimate', parent: { title: 'Planning Division', href: '/annual-plan' } };
+    if (pathname === '/strategic-framework') return { title: 'Add Strategic Framework', href: '/strategic-framework', parent: { title: 'Planning Division', href: '/annual-plan' } };
     if (pathname === '/annual-plan') return { title: 'Annual Implementation Plan (AIP)', href: '/annual-plan', parent: null };
     if (pathname.startsWith('/annual-plan/')) return { title: 'AIP Details', href: pathname, parent: { title: 'Annual Implementation Plan (AIP)', href: '/annual-plan' } };
     if (pathname === '/monitoring') return { title: 'Monitoring & Verification', href: '/monitoring', parent: null };
