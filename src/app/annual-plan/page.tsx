@@ -1921,7 +1921,7 @@ export default function AnnualPlanPage() {
   // Export to CSV matching MOE Matrix
   const handleExportCSV = () => {
     const headers = [
-      'Outcome/Output No',
+      'Output',
       'Activity No',
       'Main Activities',
       'Vote Number',
@@ -4226,7 +4226,7 @@ export default function AnnualPlanPage() {
                         Executing Branch
                       </th>
                     )}
-                    {showOutputNo && <th rowSpan={3} style={{ width: '60px' }}>{getCoreLabel('outputNo', 'Outcome / Output No')}</th>}
+                    {showOutputNo && <th rowSpan={3} style={{ width: '60px' }}>{getCoreLabel('outputNo', 'Output')}</th>}
                     {showProgramme && <th rowSpan={3} style={{ width: '115px' }}><span style={{ color: '#dc2626' }}>*</span> {getCoreLabel('programme', 'Programme')}</th>}
                     {showActivityCode && <th rowSpan={3} style={{ width: '55px' }}>{getCoreLabel('activityCode', 'Activity No')}</th>}
                     {showActivity && <th rowSpan={3} style={{ minWidth: '240px', maxWidth: '340px' }}>{getCoreLabel('activity', 'Main Activities (Key Activities)')}</th>}
@@ -4267,7 +4267,7 @@ export default function AnnualPlanPage() {
                         title="Click to edit target heading"
                       />
                     </th>
-                    {showKpi && <th rowSpan={3} style={{ minWidth: '110px' }}><span style={{ color: '#dc2626' }}>*</span> {getCoreLabel('kpi', 'KPI')}</th>}
+                    {showKpi && <th rowSpan={3} style={{ minWidth: '110px' }}><span style={{ color: '#dc2626' }}>*</span> {getCoreLabel('kpi', 'PI')}</th>}
                     {showIndicateRcp && <th rowSpan={3} style={{ width: '85px' }}><span style={{ color: '#dc2626' }}>*</span> {getCoreLabel('indicateRcp', 'Indicate R/C/P')}</th>}
                     {showResponsibility && <th rowSpan={3} style={{ minWidth: '160px' }}>{getCoreLabel('responsibility', 'Responsibility')}</th>}
                     {customColumns.map((col: any) => (
@@ -6029,7 +6029,7 @@ export default function AnnualPlanPage() {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem', marginBottom: '1rem' }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#374151', marginBottom: '0.2rem' }}>
-                      Outcome / Output No
+                      Output
                     </label>
                     <input
                       type="text"
@@ -6153,7 +6153,7 @@ export default function AnnualPlanPage() {
                   </div>
                   <div>
                     <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#374151', marginBottom: '0.2rem' }}>
-                      <span style={{ color: '#dc2626' }}>*</span> KPI
+                      <span style={{ color: '#dc2626' }}>*</span> PI
                     </label>
                     <input
                       type="text"

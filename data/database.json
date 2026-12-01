@@ -9267,7 +9267,7 @@
       "organizationId": "org-moe-planning",
       "roleId": "role-planning-officer",
       "isActive": true,
-      "lastLogin": "2026-11-30T08:31:28.567Z",
+      "lastLogin": "2026-12-01T03:31:17.364Z",
       "createdAt": "2026-09-28T06:03:41.165Z",
       "aliases": [
         "planning.officer",
@@ -9303,7 +9303,7 @@
           "assignedAt": "2026-01-01T00:00:00.000Z"
         }
       ],
-      "lastSelectedRoleId": "ura-planning-officer",
+      "lastSelectedRoleId": "ura-planning-branch",
       "rememberLastRole": false
     },
     {
@@ -11514,7 +11514,7 @@
       "targetQ2": "-",
       "targetQ3": "22.2%",
       "targetQ4": "66.7%",
-      "responsibleOfficer": "Udara",
+      "responsibleOfficer": "Sampath",
       "remarks": "",
       "isAddedByPlanning": false,
       "isAdjustedByPlanning": true,
@@ -11532,7 +11532,7 @@
       "createdBy": "user-admin",
       "creatorName": "MOE Data Management Branch",
       "createdAt": "2026-11-26T10:08:48.296Z",
-      "updatedAt": "2026-11-30T06:50:16.911Z",
+      "updatedAt": "2026-11-30T09:59:54.738Z",
       "originalProposedCost": 80,
       "planningOfficerName": "MOE Planning Division Officer (Special)"
     },
@@ -11549,9 +11549,9 @@
       "estimatedCost": 50,
       "financialMonths": [
         0,
+        10,
         0,
-        0,
-        40,
+        43,
         0,
         0,
         0,
@@ -11575,14 +11575,14 @@
         "-",
         "-"
       ],
-      "financialQ1": 0,
-      "financialQ2": 40,
+      "financialQ1": 10,
+      "financialQ2": 43,
       "financialQ3": 0,
       "financialQ4": 40,
-      "targetQ1": "-",
-      "targetQ2": "50%",
+      "targetQ1": "10.8%",
+      "targetQ2": "46.2%",
       "targetQ3": "-",
-      "targetQ4": "50%",
+      "targetQ4": "43%",
       "responsibleOfficer": "",
       "remarks": "",
       "isAddedByPlanning": false,
@@ -11601,7 +11601,7 @@
       "createdBy": "user-ict-officer",
       "creatorName": "MOE ICT Branch",
       "createdAt": "2026-11-27T05:58:52.736Z",
-      "updatedAt": "2026-11-30T08:33:51.499Z",
+      "updatedAt": "2026-11-30T09:43:33.281Z",
       "originalProposedCost": 80,
       "planningOfficerName": "MOE Planning Division Officer (Special)"
     }
@@ -11884,6 +11884,94 @@
   "budgetProposalActivities": [],
   "calendarSubscribers": [],
   "auditLogs": [
+    {
+      "id": "audit-1796095877372-a2d822eb",
+      "timestamp": "2026-12-01T03:31:17.372Z",
+      "userId": "user-planning-officer",
+      "username": "planning.officer",
+      "userFullName": "MOE Planning Division Officer (Special)",
+      "organizationId": "org-moe-planning",
+      "organizationName": "MOE Planning Division",
+      "category": "Security",
+      "action": "AUTH_LOGIN_SUCCESS",
+      "entityType": "AUTH",
+      "entityId": "user-planning-officer",
+      "summary": "User \"MOE Planning Division Officer (Special)\" (planning.officer) authenticated into IPMIS with unified account. Active role: \"Planning Branch (Operational)\".",
+      "details": {
+        "role": "Planning Branch (Operational)",
+        "organization": "MOE Planning Division",
+        "loginTime": "2026-12-01T03:31:17.372Z",
+        "assignedRoleCount": 2,
+        "rememberLastRole": false
+      },
+      "severity": "Info"
+    },
+    {
+      "id": "audit-1796028998566-23cba974",
+      "timestamp": "2026-11-30T08:56:38.565Z",
+      "userId": "user-planning-officer",
+      "username": "planning.officer",
+      "userFullName": "MOE Planning Division Officer (Special)",
+      "organizationId": "org-moe-planning",
+      "organizationName": "MOE Planning Division",
+      "category": "Security",
+      "action": "AUTH_LOGIN_SUCCESS",
+      "entityType": "AUTH",
+      "entityId": "user-planning-officer",
+      "summary": "User \"MOE Planning Division Officer (Special)\" (planning.officer) authenticated into IPMIS with unified account. Active role: \"Planning Division Officer\".",
+      "details": {
+        "role": "Planning Division Officer",
+        "organization": "MOE Planning Division",
+        "loginTime": "2026-11-30T08:56:38.565Z",
+        "assignedRoleCount": 2,
+        "rememberLastRole": false
+      },
+      "severity": "Info"
+    },
+    {
+      "id": "audit-1796028949465-a42466ad",
+      "timestamp": "2026-11-30T08:55:49.465Z",
+      "userId": "user-planning-officer",
+      "username": "planning.officer",
+      "userFullName": "MOE Planning Division Officer (Special)",
+      "organizationId": "org-moe-planning",
+      "organizationName": "MOE Planning Division",
+      "category": "Security",
+      "action": "AUTH_LOGIN_SUCCESS",
+      "entityType": "AUTH",
+      "entityId": "user-planning-officer",
+      "summary": "User \"MOE Planning Division Officer (Special)\" (planning.officer) authenticated into IPMIS with unified account. Active role: \"Planning Division Officer\".",
+      "details": {
+        "role": "Planning Division Officer",
+        "organization": "MOE Planning Division",
+        "loginTime": "2026-11-30T08:55:49.464Z",
+        "assignedRoleCount": 2,
+        "rememberLastRole": false
+      },
+      "severity": "Info"
+    },
+    {
+      "id": "audit-1796028241958-723048ab",
+      "timestamp": "2026-11-30T08:44:01.958Z",
+      "userId": "user-planning-officer",
+      "username": "planning.officer",
+      "userFullName": "MOE Planning Division Officer (Special)",
+      "organizationId": "org-moe-planning",
+      "organizationName": "MOE Planning Division",
+      "category": "Security",
+      "action": "AUTH_LOGIN_SUCCESS",
+      "entityType": "AUTH",
+      "entityId": "user-planning-officer",
+      "summary": "User \"MOE Planning Division Officer (Special)\" (planning.officer) authenticated into IPMIS with unified account. Active role: \"Planning Division Officer\".",
+      "details": {
+        "role": "Planning Division Officer",
+        "organization": "MOE Planning Division",
+        "loginTime": "2026-11-30T08:44:01.957Z",
+        "assignedRoleCount": 2,
+        "rememberLastRole": false
+      },
+      "severity": "Info"
+    },
     {
       "id": "audit-1796027488583-91edcf1e",
       "timestamp": "2026-11-30T08:31:28.583Z",
@@ -13283,7 +13371,7 @@
         {
           "id": "col-output-no",
           "key": "outputNo",
-          "label": "Outcome / Output No.",
+          "label": "Output",
           "description": "Strategic Outcome or Output numbering reference (e.g. 1, 1.1)",
           "dataType": "text",
           "width": "70px",
@@ -13371,7 +13459,7 @@
         {
           "id": "col-kpi",
           "key": "kpi",
-          "label": "KPI",
+          "label": "PI",
           "description": "Key Performance Indicator for measuring activity delivery",
           "dataType": "text",
           "width": "120px",
@@ -13437,7 +13525,7 @@
         {
           "id": "col-prov-output-no",
           "key": "outputNo",
-          "label": "Outcome / Output No",
+          "label": "Output",
           "description": "Provincial Strategic Outcome numbering",
           "dataType": "text",
           "width": "70px",

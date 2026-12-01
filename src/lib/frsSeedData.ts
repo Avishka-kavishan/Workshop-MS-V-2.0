@@ -1209,7 +1209,7 @@ export const DEFAULT_AIP_TEMPLATES: AipTemplate[] = [
       {
         id: 'col-output-no',
         key: 'outputNo',
-        label: 'Outcome / Output No.',
+        label: 'Output',
         description: 'Strategic Outcome or Output numbering reference (e.g. 1, 1.1)',
         dataType: 'text',
         width: '70px',
@@ -1301,7 +1301,7 @@ export const DEFAULT_AIP_TEMPLATES: AipTemplate[] = [
       {
         id: 'col-kpi',
         key: 'kpi',
-        label: 'KPI',
+        label: 'PI',
         description: 'Key Performance Indicator for measuring activity delivery',
         dataType: 'text',
         width: '120px',
@@ -1389,7 +1389,7 @@ export const DEFAULT_AIP_TEMPLATES: AipTemplate[] = [
       {
         id: 'col-prov-output-no',
         key: 'outputNo',
-        label: 'Outcome / Output No',
+        label: 'Output',
         description: 'Provincial Strategic Outcome numbering',
         dataType: 'text',
         width: '70px',

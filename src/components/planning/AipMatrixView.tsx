@@ -310,7 +310,7 @@ export default function AipMatrixView({
     ];
 
     const headers: string[] = [];
-    if (showOutputNo) headers.push(getCoreLabel('outputNo', 'Outcome / Output No.'));
+    if (showOutputNo) headers.push(getCoreLabel('outputNo', 'Output'));
     if (showProgramme) headers.push(getCoreLabel('programme', 'Programme'));
     if (showActivity) headers.push(getCoreLabel('activity', 'Key Activities'));
     if (showSubActivities) headers.push(getCoreLabel('subActivities', 'Sub Activities'));
@@ -320,7 +320,7 @@ export default function AipMatrixView({
     headers.push('Target Type');
     MONTH_NAMES_SHORT.forEach((m) => headers.push(m));
     if (showQuarterlyTargets) ['Q1', 'Q2', 'Q3', 'Q4'].forEach((q) => headers.push(q));
-    if (showKpi) headers.push(getCoreLabel('kpi', 'KPI'));
+    if (showKpi) headers.push(getCoreLabel('kpi', 'PI'));
     if (showIndicateRcp) headers.push(getCoreLabel('indicateRcp', 'Indicate R/C/P'));
     if (showResponsibility) headers.push(getCoreLabel('responsibility', 'Responsibility'));
     customColumns.forEach((c: any) => headers.push(c.label));
@@ -473,7 +473,7 @@ export default function AipMatrixView({
   <table>
     <thead>
       <tr>
-        ${showOutputNo ? `<th rowspan="3" style="${thStyle}">${escHtml(getCoreLabel('outputNo', 'Outcome / Output No.'))}</th>` : ''}
+        ${showOutputNo ? `<th rowspan="3" style="${thStyle}">${escHtml(getCoreLabel('outputNo', 'Output'))}</th>` : ''}
         ${showProgramme ? `<th rowspan="3" style="${thStyle}">* ${escHtml(getCoreLabel('programme', 'Programme'))}</th>` : ''}
         ${showActivity ? `<th rowspan="3" style="${thStyle}">${escHtml(getCoreLabel('activity', 'Key Activities'))}</th>` : ''}
         ${showSubActivities ? `<th rowspan="3" style="${thStyle}">* ${escHtml(getCoreLabel('subActivities', 'Sub Activities'))}</th>` : ''}
@@ -482,7 +482,7 @@ export default function AipMatrixView({
         ${showEstimatedCost ? `<th rowspan="3" style="${thStyle}">${escHtml(getCoreLabel('estimatedCost', 'Allocation / Estimated Cost (Mn)'))}</th>` : ''}
         <th rowspan="3" style="${thStyle}">Target</th>
         <th colspan="${12 + (showQuarterlyTargets ? 4 : 0)}" style="${thStyle}background:#7a1c2d;color:#fff;">Overall Physical and Financial Targets ${year}</th>
-        ${showKpi ? `<th rowspan="3" style="${thStyle}">* ${escHtml(getCoreLabel('kpi', 'KPI'))}</th>` : ''}
+        ${showKpi ? `<th rowspan="3" style="${thStyle}">* ${escHtml(getCoreLabel('kpi', 'PI'))}</th>` : ''}
         ${showIndicateRcp ? `<th rowspan="3" style="${thStyle}">* ${escHtml(getCoreLabel('indicateRcp', 'Indicate R/C/P'))}</th>` : ''}
         ${showResponsibility ? `<th rowspan="3" style="${thStyle}">${escHtml(getCoreLabel('responsibility', 'Responsibility'))}</th>` : ''}
         ${customColumns.map((c: any) => `<th rowspan="3" style="${thStyle}">${escHtml(c.label)}</th>`).join('')}
@@ -1018,7 +1018,7 @@ export default function AipMatrixView({
             <tr>
               {showOutputNo && (
                 <th rowSpan={3} style={{ width: '68px' }}>
-                  {getCoreLabel('outputNo', 'Outcome / Output No.')}
+                  {getCoreLabel('outputNo', 'Output')}
                 </th>
               )}
               {showProgramme && (
@@ -1070,7 +1070,7 @@ export default function AipMatrixView({
               </th>
               {showKpi && (
                 <th rowSpan={3} style={{ minWidth: '115px' }}>
-                  <span style={{ color: '#dc2626' }}>*</span> {getCoreLabel('kpi', 'KPI')}
+                  <span style={{ color: '#dc2626' }}>*</span> {getCoreLabel('kpi', 'PI')}
                 </th>
               )}
               {showIndicateRcp && (

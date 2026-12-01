@@ -408,7 +408,7 @@ export default function AipActivityModal({
               {isCoreVisible('outputNo') && (
                 <div>
                   <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700, color: '#1E293B' }}>
-                    {getCoreLabel('outputNo', 'Outcome / Output No.')}
+                    {getCoreLabel('outputNo', 'Output')}
                   </label>
                   <input
                     type="text"
@@ -520,7 +520,7 @@ export default function AipActivityModal({
               {isCoreVisible('kpi') && (
                 <div>
                   <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700, color: '#1E293B' }}>
-                    <span style={{ color: '#DC2626' }}>*</span> {getCoreLabel('kpi', 'KPI')}
+                    <span style={{ color: '#DC2626' }}>*</span> {getCoreLabel('kpi', 'PI')}
                   </label>
                   <input
                     type="text"
