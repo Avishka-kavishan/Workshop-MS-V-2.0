@@ -10372,7 +10372,8 @@
           "assignedAt": "2026-10-01T08:00:00.000Z"
         }
       ],
-      "lastSelectedRoleId": "ura-user-director-org-moe-data"
+      "lastSelectedRoleId": "ura-user-director-org-moe-data",
+      "lastLogin": "2026-12-01T09:54:10.200Z"
     },
     {
       "id": "user-director-org-moe-ict",
@@ -11884,6 +11885,28 @@
   "budgetProposalActivities": [],
   "calendarSubscribers": [],
   "auditLogs": [
+    {
+      "id": "audit-1796118850206-00503dc0",
+      "timestamp": "2026-12-01T09:54:10.206Z",
+      "userId": "user-director-org-moe-data",
+      "username": "data.director",
+      "userFullName": "Director — MOE Data Management Branch",
+      "organizationId": "org-moe-data",
+      "organizationName": "MOE Data Management Branch",
+      "category": "Security",
+      "action": "AUTH_LOGIN_SUCCESS",
+      "entityType": "AUTH",
+      "entityId": "user-director-org-moe-data",
+      "summary": "User \"Director — MOE Data Management Branch\" (data.director) authenticated into IPMIS with unified account. Active role: \"Director\".",
+      "details": {
+        "role": "Director",
+        "organization": "MOE Data Management Branch",
+        "loginTime": "2026-12-01T09:54:10.206Z",
+        "assignedRoleCount": 1,
+        "rememberLastRole": false
+      },
+      "severity": "Info"
+    },
     {
       "id": "audit-1796115612364-b4e81a85",
       "timestamp": "2026-12-01T09:00:12.364Z",

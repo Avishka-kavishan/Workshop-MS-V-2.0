@@ -290,10 +290,28 @@ export default function AppShell({ children }: AppShellProps) {
     )
   );
 
-  // Primary System Pillars (Super Admin sees only Dashboard; others see full pillars)
+  // Director & Additional Secretary check (executive dashboard view only; remove planning/operations nav items)
+  const isDirectorOrAddSec = Boolean(
+    !isSuperAdmin &&
+    (
+      (user as any)?.isDirector ||
+      (user as any)?.roleId === 'role-director' ||
+      (user as any)?.roleName === 'Director' ||
+      (user as any)?.isAdditionalSecretary ||
+      (user as any)?.roleId === 'role-additional-secretary' ||
+      (user as any)?.roleName?.includes('Additional Secretary')
+    )
+  );
+
+  // Primary System Pillars (Super Admin sees only Dashboard; Director/Additional Secretary see Dashboard & Branch Progress; others see full pillars)
   const primaryNavItems = isSuperAdmin
     ? [{ href: '/dashboard', label: 'Dashboard', icon: DashboardIcon }]
-    : [
+    : isDirectorOrAddSec
+      ? [
+          { href: '/dashboard', label: 'Dashboard', icon: DashboardIcon },
+          { href: '/branch-progress', label: 'Branch Progress', icon: MonitoringIcon },
+        ]
+      : [
         { href: '/dashboard', label: 'Dashboard', icon: DashboardIcon },
         { href: '/budget-forecasting', label: 'Budget Projection', icon: BudgetPlanningIcon },
         { href: '/annual-plan', label: 'Annual Plan (AIP)', icon: AnnualPlanIcon },
@@ -321,7 +339,9 @@ export default function AppShell({ children }: AppShellProps) {
         { href: '/admin?tab=settings', label: 'Dashboard & System Settings', icon: AdminConsoleIcon, adminOnly: true },
         { href: '/admin/audit-logs', label: 'System Audit Logs', icon: AuditVaultIcon, superAdminOnly: true, badge: 'Super' },
       ]
-    : [
+    : isDirectorOrAddSec
+      ? []
+      : [
         { href: '/workshops', label: 'Workshops Directory', icon: WorkshopsDirectoryIcon },
         { href: '/workshops/new', label: 'Schedule Workshop', icon: NewWorkshopIcon, badge: 'New' },
         { href: '/resource-persons', label: 'Resource Persons', icon: DirectoryIcon },
@@ -346,6 +366,7 @@ export default function AppShell({ children }: AppShellProps) {
     if (href === '/budget-forecasting') return pathname.startsWith('/budget-forecasting');
     if (href === '/budget-estimate') return pathname.startsWith('/budget-estimate');
     if (href === '/strategic-framework') return pathname.startsWith('/strategic-framework');
+    if (href === '/branch-progress') return pathname.startsWith('/branch-progress');
     if (href === '/monitoring') return pathname.startsWith('/monitoring');
     if (href === '/reports') return pathname.startsWith('/reports');
     if (href === '/organizations') return pathname.startsWith('/organizations');
@@ -361,6 +382,7 @@ export default function AppShell({ children }: AppShellProps) {
     if (pathname === '/budget-forecasting') return { title: 'Budget Forecasting & Formulation', href: '/budget-forecasting', parent: null };
     if (pathname === '/budget-estimate') return { title: 'Budget Estimate', href: '/budget-estimate', parent: { title: 'Planning Division', href: '/annual-plan' } };
     if (pathname === '/strategic-framework') return { title: 'Add Strategic Framework', href: '/strategic-framework', parent: { title: 'Planning Division', href: '/annual-plan' } };
+    if (pathname === '/branch-progress') return { title: 'Branch Progress', href: '/branch-progress', parent: null };
     if (pathname === '/annual-plan') return { title: 'Annual Implementation Plan (AIP)', href: '/annual-plan', parent: null };
     if (pathname.startsWith('/annual-plan/')) return { title: 'AIP Details', href: pathname, parent: { title: 'Annual Implementation Plan (AIP)', href: '/annual-plan' } };
     if (pathname === '/monitoring') return { title: 'Monitoring & Verification', href: '/monitoring', parent: null };

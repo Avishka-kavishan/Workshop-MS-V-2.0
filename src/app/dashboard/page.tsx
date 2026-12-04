@@ -11,6 +11,7 @@ import CompactCalendarCard from '@/components/dashboard/CompactCalendarCard';
 import AutoImplementationTimeline from '@/components/dashboard/AutoImplementationTimeline';
 import ProgressMonitoringCurve from '@/components/dashboard/ProgressMonitoringCurve';
 import ManagementSummaryKpis from '@/components/dashboard/ManagementSummaryKpis';
+import DirectorBranchProgressPanel from '@/components/dashboard/DirectorBranchProgressPanel';
 import BranchBadge, { getBranchAbbreviation } from '@/components/common/BranchBadge';
 import { computeWorkshopStatus } from '@/lib/workshopStatus';
 import { broadcastDataChange, subscribeToDataChanges } from '@/lib/broadcastSync';
@@ -88,6 +89,11 @@ export default function DashboardPage() {
     user?.username === 'superadmin' ||
     user?.roleName === 'Super Administrator' ||
     user?.roleId === 'role-superadmin'
+  );
+  const isDirector = Boolean(
+    user?.isDirector ||
+    user?.roleId === 'role-director' ||
+    user?.roleName === 'Director'
   );
 
   // Full Live Dashboard Synchronizer
@@ -420,6 +426,13 @@ export default function DashboardPage() {
           color: '#1E1B18',
         }}
       >
+        {isDirector && user?.organizationId && (
+          <DirectorBranchProgressPanel
+            branchId={user.organizationId}
+            branchName={user.organizationName || 'Assigned Branch'}
+          />
+        )}
+
         {/* ══════════════════════════════════════════════════════
             1. TOP KPI & STATUS ROW (4 CARDS)
             Matching Reference Design Exactly
